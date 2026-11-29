@@ -1,5 +1,3 @@
-%global debug_package %{nil}
-
 Name:           pass-nm-agent
 Version:        %{pass_nm_agent_version}
 Release:        1mamba

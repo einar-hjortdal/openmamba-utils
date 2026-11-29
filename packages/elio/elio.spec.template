@@ -1,5 +1,3 @@
-%global debug_package %{nil}
-
 Name:           elio
 Version:        %{elio_version}
 Release:        1mamba

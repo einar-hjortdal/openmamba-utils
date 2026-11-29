@@ -1,5 +1,3 @@
-%global debug_package %{nil}
-
 Name:           mel
 Version:        0.%{commit_date}
 Release:        %{commit_count}.1mamba

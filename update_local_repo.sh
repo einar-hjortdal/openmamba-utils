@@ -38,7 +38,7 @@ for dir in ./packages/*/; do
 	spec_name=$(basename "${spec_file}")
 
 	sudo cp "${spec_file}" "${RPMBUILD_SPECS}/"
-	sudo rpmbuild -ba "${RPMBUILD_SPECS}/${spec_name}"
+	sudo rpmbuild -bb --define 'debug_package %{nil}' "${RPMBUILD_SPECS}/${spec_name}"
 
 	# Move the packages to the local repo
 	sudo find "${RPMBUILD_RPMS}" -name "*.rpm" -exec mv -t "${REPO_PATH}" {} +
