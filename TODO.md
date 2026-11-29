@@ -12,7 +12,7 @@
 - [ ] wm
 - [ ] [witty](https://github.com/witty-terminal/witty)
 - [ ] [elio-fm/elio](https://github.com/elio-fm/elio)
-- [ ] [x017/mel](https://github.com/x017/mel)
+- [x] [x017/mel](https://github.com/x017/mel)
 - [ ] [diegoleteliers10/corvo](https://github.com/diegoleteliers10/corvo)
 - [ ] [diegoleteliers10/fasty](https://github.com/diegoleteliers10/fasty)
 - [x] [grimsteel/pass-secret-service](https://github.com/grimsteel/pass-secret-service)

@@ -12,8 +12,6 @@ Requires:       NetworkManager
 BuildRequires:  rust
 BuildRequires:  cargo
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         bin-location.patch
-Patch1:         rust-compile-error.patch
 
 %description
 NetworkManager agent for `pass`
@@ -36,12 +34,15 @@ install -Dm644 systemd/%{name}.service \
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 %files
-#%license LICENSE* https://github.com/grimsteel/pass-nm-agent/issues/1
+%license LICENSE
 %doc README*
 %{_bindir}/%{name}
 %{_prefix}/lib/systemd/user/%{name}.service
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 %changelog
+* Sun Nov 29 2026 Einar Hjortdal <einar.hjortdal@outlook.com>
+- Upstream update removes need of bin-location.patch and rust-compile-error.patch
+
 * Wed Nov 25 2026 Einar Hjortdal <einar.hjortdal@outlook.com>
 - Install pass-nm-agent
