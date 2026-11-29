@@ -6,3 +6,6 @@ if [[ ! -f "./main" ]]; then
 fi
 
 ./main
+
+sources_dir=/usr/src/RPM/SOURCES
+cp -p microsoft-edge-stable.sh "$sources_dir"/ 2>/dev/null || true
