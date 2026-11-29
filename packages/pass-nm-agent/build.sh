@@ -18,8 +18,9 @@ fi
 
 cp -p *.patch "$sources_dir"/ 2>/dev/null || true
 
+slug=$(echo "$name" | tr '-' '_')
 {
-	echo "%global pass_nm_agent_version $version"
+	echo "%global ${slug}_version $version"
 	echo
 	cat "$template"
 } >"$output"

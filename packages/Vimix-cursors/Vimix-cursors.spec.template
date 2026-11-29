@@ -30,4 +30,4 @@ cp -r dist-white %{buildroot}%{_datadir}/icons/Vimix-white-cursors
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 %changelog
 * Sun Nov 29 2026 Einar Hjortdal <einar.hjortdal@outlook.com>
-- Install Vimix-icon-theme
+- Install Vimix-cursors
