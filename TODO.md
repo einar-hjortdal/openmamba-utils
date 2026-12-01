@@ -17,9 +17,6 @@
 - [ ] [diegoleteliers10/fasty](https://github.com/diegoleteliers10/fasty)
 - [x] [grimsteel/pass-secret-service](https://github.com/grimsteel/pass-secret-service)
 - [x] [grimsteel/pass-nm-agent](https://github.com/grimsteel/pass-nm-agent)
-- [x] [vinceliuice/Vimix-gtk-themes](https://github.com/vinceliuice/Vimix-gtk-themes)
-- [x] [vinceliuice/Vimix-icon-theme](https://github.com/vinceliuice/Vimix-icon-theme)
-- [x] [vinceliuice/Vimix-cursors](https://github.com/vinceliuice/Vimix-cursors)
 
 ### Non-redistributable binaries:
 
