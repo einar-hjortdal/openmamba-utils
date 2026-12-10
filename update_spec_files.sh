@@ -1,6 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
+mkdir -p ${HOME}/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+
 for dir in ./packages/*/; do
 	[[ -d "${dir}" ]] || continue # Ensure it's actually a directory
 

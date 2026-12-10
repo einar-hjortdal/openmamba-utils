@@ -5,7 +5,7 @@ name=mel
 repo_url=https://github.com/x017/${name}
 template=${name}.spec.template
 output=${name}.spec
-sources_dir=/usr/src/RPM/SOURCES
+sources_dir=${HOME}/rpmbuild/SOURCES
 
 # latest commit on the default branch
 read -r commit _ < <(git ls-remote "$repo_url" HEAD)

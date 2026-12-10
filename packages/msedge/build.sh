@@ -7,5 +7,5 @@ fi
 
 ./main
 
-sources_dir=/usr/src/RPM/SOURCES
+sources_dir=${HOME}/rpmbuild/SOURCES
 cp -p microsoft-edge-stable.sh "$sources_dir"/ 2>/dev/null || true

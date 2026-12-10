@@ -5,7 +5,7 @@ name=elio
 repo_url=https://github.com/elio-fm/${name}
 template=${name}.spec.template
 output=${name}.spec
-sources_dir=/usr/src/RPM/SOURCES
+sources_dir=${HOME}/rpmbuild/SOURCES
 
 url=$(curl -sIL -o /dev/null -w '%{url_effective}' "$repo_url/releases/latest")
 version=${url##*/v}

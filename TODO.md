@@ -2,15 +2,14 @@
 
 ## Ask openmamba to package:
 
-- [x] lxdm
 - [x] [lxterminal](https://github.com/lxde/lxterminal)
 - [x] [lxappearance](https://github.com/lxde/lxappearance)
 - [x] [pcmanfm](https://github.com/lxde/pcmanfm)
 
 ## Packages to maintain:
 
-- [ ] wm
-- [ ] [witty](https://github.com/witty-terminal/witty)
+- [ ] [lxdm](https://sourceforge.net/p/lxdm)
+- [ ] []() TODO wm
 - [x] [elio-fm/elio](https://github.com/elio-fm/elio)
 - [x] [x017/mel](https://github.com/x017/mel)
 - [ ] [diegoleteliers10/corvo](https://github.com/diegoleteliers10/corvo)

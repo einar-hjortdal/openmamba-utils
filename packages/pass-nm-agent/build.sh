@@ -5,7 +5,7 @@ name=pass-nm-agent
 repo_url=https://github.com/grimsteel/${name}
 template=${name}.spec.template
 output=${name}.spec
-sources_dir=/usr/src/RPM/SOURCES
+sources_dir=${HOME}/rpmbuild/SOURCES
 
 url=$(curl -sIL -o /dev/null -w '%{url_effective}' "$repo_url/releases/latest")
 version=${url##*/v}

@@ -2,11 +2,9 @@
 set -euo pipefail
 
 REPO_PATH="${HOME}/.local/share/rpmrepo"
-RPM_TOPDIR="/usr/src/RPM"
+RPM_TOPDIR="${HOME}/rpmbuild"
 RPMBUILD_SPECS="${RPM_TOPDIR}/SPECS"
 RPMBUILD_RPMS="${RPM_TOPDIR}/RPMS"
-
-sudo -v
 
 repo_updated=false
 
@@ -37,12 +35,12 @@ for dir in ./packages/*/; do
 
 	spec_name=$(basename "${spec_file}")
 
-	sudo cp "${spec_file}" "${RPMBUILD_SPECS}/"
-	sudo rpmbuild -bb --define 'debug_package %{nil}' "${RPMBUILD_SPECS}/${spec_name}"
+	cp "${spec_file}" "${RPMBUILD_SPECS}/"
+	rpmbuild -bb --define 'debug_package %{nil}' "${RPMBUILD_SPECS}/${spec_name}"
 
 	# Move the packages to the local repo
-	sudo find "${RPMBUILD_RPMS}" -name "*.rpm" -exec mv -t "${REPO_PATH}" {} +
-	sudo chown -R "$(id -u):$(id -g)" "${REPO_PATH}"
+	find "${RPMBUILD_RPMS}" -name "*.rpm" -exec mv -t "${REPO_PATH}" {} +
+	chown -R "$(id -u):$(id -g)" "${REPO_PATH}"
 
 	# Update the hash file
 	echo "${current_hash}" >"${hash_file}"
