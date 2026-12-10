@@ -2,6 +2,8 @@ Name:           mel
 Version:        0.%{commit_date}
 Release:        %{commit_count}.1mamba
 Summary:        X11 Minimal Screen Locker
+Distribution:   openmamba
+Packager:       Einar Hjortdal <einar.hjortdal@outlook.com>
 License:        NONE
 URL:            https://github.com/x017/mel
 Source0:        https://github.com/x017/mel/archive/%{commit}/%{name}-%{commit}.tar.gz

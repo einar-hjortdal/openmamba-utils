@@ -3,6 +3,8 @@ Version:        %{elio_version}
 Release:        1mamba
 ExclusiveArch:  x86_64
 Summary:        Snappy, batteries-included terminal file manager
+Distribution:   openmamba
+Packager:       Einar Hjortdal <einar.hjortdal@outlook.com>
 License:        MIT
 URL:            https://github.com/elio-fm/${name}
 Requires:       hicolor-icon-theme

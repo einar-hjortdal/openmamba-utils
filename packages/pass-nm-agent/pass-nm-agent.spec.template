@@ -3,6 +3,8 @@ Version:        %{pass_nm_agent_version}
 Release:        1mamba
 ExclusiveArch:  x86_64
 Summary:        Lightweight NetworkManager agent for `pass`
+Distribution:   openmamba
+Packager:       Einar Hjortdal <einar.hjortdal@outlook.com>
 License:        GPL-3.0
 URL:            https://github.com/grimsteel/${name}
 Requires:       pass-secret-service

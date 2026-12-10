@@ -4,6 +4,8 @@ Release:        %{code_release}.1mamba
 ExclusiveArch:  x86_64
 Group:          Development/Tools
 Summary:        Code editing. Redefined.
+Distribution:   openmamba
+Packager:       Einar Hjortdal <einar.hjortdal@outlook.com>
 License:        Multiple, see https://code.visualstudio.com/license
 URL:            https://code.visualstudio.com/
 Vendor:         Microsoft Corporation

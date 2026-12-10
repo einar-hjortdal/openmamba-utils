@@ -1,0 +1,10 @@
+diff -Nru lxdm-0.5.0.orig/pam/lxdm lxdm-0.5.0/pam/lxdm
+--- lxdm-0.5.0.orig/pam/lxdm	2013-09-08 06:52:35.000000000 +0200
++++ lxdm-0.5.0/pam/lxdm	2014-07-13 13:30:47.786743289 +0200
+@@ -4,6 +4,5 @@
+ account    include	system-auth
+ session    optional	pam_keyinit.so force revoke
+ session    include	system-auth
+-session    optional	pam_console.so
+ session    optional	pam_gnome_keyring.so auto_start
+ session    optional	pam_selinux.so

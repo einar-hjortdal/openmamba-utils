@@ -8,7 +8,7 @@
 
 ## Packages to maintain:
 
-- [ ] [lxdm](https://sourceforge.net/p/lxdm)
+- [x] [lxdm](https://sourceforge.net/p/lxdm)
 - [ ] []() TODO wm
 - [x] [elio-fm/elio](https://github.com/elio-fm/elio)
 - [x] [x017/mel](https://github.com/x017/mel)

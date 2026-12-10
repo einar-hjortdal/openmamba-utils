@@ -1,0 +1,13 @@
+--- lxdm-0.5.0.orig/data/lxdm.conf.in	2012-02-27 12:28:25.000000000 +0100
++++ lxdm-0.5.0/data/lxdm.conf.in	2014-07-13 13:33:35.923741574 +0200
+@@ -22,8 +22,9 @@
+ greeter=@FULL_LIBEXECDIR@/lxdm-greeter-gtk
+ 
+ [server]
++active_vt=1
+ ## arg used to start xserver, not fully function
+-# arg=/usr/bin/X -background vt1
++arg=/usr/bin/Xorg -background none
+ # uncomment this if you really want xserver listen to tcp
+ # tcp_listen=1
+ # uncoment this if you want reset the xserver after logou

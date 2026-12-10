@@ -1,0 +1,136 @@
+Name:           lxdm
+Version:        %{lxdm_version}
+Release:        1mamba
+Summary:        Lightweight X11 GUI login manager
+Group:          Graphical Desktop/Applications/Environment
+Vendor:         openmamba
+Distribution:   openmamba
+Packager:       Einar Hjortdal <einar.hjortdal@outlook.com>
+URL:            https://sourceforge.net/p/lxdm/
+Source:         https://downloads.sourceforge.net/project/lxdm/lxdm%20%{version}/%{name}-%{version}.tar.xz
+Patch0:         lxdm-0.3.0-Xsession-default-profile.patch
+Patch1:         lxdm-0.5.0-pam_console_remove.patch
+Patch2:         lxdm-0.5.0-conf.patch
+Patch3:         lxdm-0.5.0-xsessions-openmamba.patch
+License:        GPL
+BuildRequires:  glibc-devel
+BuildRequires:  libX11-devel
+BuildRequires:  libat-spi2-core-devel
+BuildRequires:  libcairo-devel
+BuildRequires:  libgdk-pixbuf-devel
+BuildRequires:  libglib-devel
+BuildRequires:  libgtk3-devel
+BuildRequires:  libharfbuzz-devel
+BuildRequires:  libpam-devel
+BuildRequires:  libpango-devel
+BuildRequires:  libxcb-devel
+BuildRequires:  libxcrypt-devel
+BuildRequires:  libz-devel
+Requires:       haveged
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%description
+Login manager for the Lightweight X11 Desktop Environment.
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%prep
+%setup -q
+%patch 0 -p1
+%patch 1 -p1
+%patch 2 -p1
+%patch 3 -p1
+# Remove pregenerated lxdm.conf to recreate with passed directories
+# Fixes configuring for using /usr/local/libexec
+rm -f data/lxdm.conf
+autoreconf -f -i
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%build
+%configure \
+   --sbindir=%{_bindir} \
+   --enable-gtk3 \
+   --disable-consolekit
+
+%make
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%install
+[ "%{buildroot}" != / ] && rm -rf "%{buildroot}"
+%makeinstall DATADIRNAME=share
+
+install -d %{buildroot}%{_unitdir}
+cat >%{buildroot}%{_unitdir}/lxdm.service << _EOF
+[Unit]
+Description=LXDE Display Manager
+Conflicts=getty@tty1.service
+After=systemd-user-sessions.service getty@tty1.service
+Conflicts=plymouth-quit.service
+
+[Service]
+ExecStart=%{_bindir}/lxdm
+Restart=always
+
+[Install]
+Alias=display-manager.service
+_EOF
+
+rm -f %{buildroot}%{_sysconfdir}/lxdm/PreLogin
+
+%find_lang %{name}
+
+%clean
+[ "%{buildroot}" != / ] && rm -rf "%{buildroot}"
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%post
+if [ $1 -ge 1 ]; then
+   sed -i "s|# arg=/usr/bin/X.*|arg=/usr/bin/Xorg -background none -nolisten tcp|" \
+      %{_sysconfdir}/lxdm/lxdm.conf
+   /usr/sbin/alternatives --install \
+      %{_sbindir}/login_manager login_manager %{_sbindir}/lxdm 20
+   systemctl -q daemon-reload || true
+   systemctl -q enable lxdm.service || true  
+fi
+:
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%postun
+if [ "$1" = "0" ]; then
+   /usr/sbin/update-alternatives --remove login_manager %{_sbindir}/lxdm
+   systemctl -q disable lxdm.service || true  
+fi
+:
+
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+%posttrans
+# runtime fix a configuration issue when upgrading from previous buggy releases
+if [ $1 -ge 1 ]; then
+   sed -i "s|/usr/.*libexec/lxdm-greeter-gtk|%{_libexecdir}/lxdm-greeter-gtk|" %{_sysconfdir}/lxdm/lxdm.conf
+fi
+:
+
+%files -f %{name}.lang
+%defattr(-,root,root)
+%{_sysconfdir}/lxdm/Xsession
+%dir %{_sysconfdir}/lxdm
+%config(noreplace) %{_sysconfdir}/lxdm/*
+%{_sysconfdir}/pam.d/lxdm
+%{_bindir}/lxdm-config
+%{_bindir}/lxdm
+%{_bindir}/lxdm-binary
+%{_libexecdir}/lxdm-greeter-gdk
+%{_libexecdir}/lxdm-greeter-gtk
+%{_libexecdir}/lxdm-numlock
+%{_libexecdir}/lxdm-session
+%{_unitdir}/lxdm.service
+%dir %{_datadir}/lxdm
+%{_datadir}/lxdm/config.ui
+%dir %{_datadir}/lxdm/themes
+%dir %{_datadir}/lxdm/themes/Industrial
+%{_datadir}/lxdm/themes/Industrial/*
+%{_datadir}/lxdm/lxdm.glade
+%doc AUTHORS COPYING
+
+%changelog
+* Thu Dec 10 2026 Einar Hjortdal <einar.hjortdal@outlook.com> 0.5.3-1mamba
+- install lxdm
